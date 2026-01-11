@@ -79,7 +79,7 @@ export function SaveSessionDialog({ isOpen, onClose, durationMs, startTime, endT
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: "spring", duration: 0.4 }}
-            className="fixed left-[50%] top-[50%] z-50 grid w-[90%] max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-card p-6 shadow-2xl duration-200 rounded-3xl sm:w-full"
+            className="fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 border bg-card p-6 shadow-2xl duration-200 rounded-3xl"
           >
             <div className="flex flex-col space-y-2 text-center sm:text-left">
               <h2 className="text-2xl font-bold tracking-tight">Save Session</h2>
