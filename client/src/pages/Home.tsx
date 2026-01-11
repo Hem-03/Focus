@@ -3,7 +3,7 @@ import { formatDuration } from "@/hooks/use-sessions";
 import { HistoryList } from "@/components/HistoryList";
 import { SaveSessionDialog } from "@/components/SaveSessionDialog";
 import { Button } from "@/components/ui/button";
-import { Play, Pause, Square, History as HistoryIcon, Maximize2, Minimize2 } from "lucide-react";
+import { Play, Pause, Square, History as HistoryIcon, Maximize2, Minimize2, Sun, Moon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +12,22 @@ export default function Home() {
   const [elapsedTime, setElapsedTime] = useState(0);
   const [showSaveDialog, setShowSaveDialog] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    if (typeof window !== "undefined") {
+      return document.documentElement.classList.contains("dark");
+    }
+    return false;
+  });
+
+  useEffect(() => {
+    if (isDarkMode) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, [isDarkMode]);
+
+  const toggleTheme = () => setIsDarkMode(!isDarkMode);
   
   const startTimeRef = useRef<number | null>(null);
   const intervalRef = useRef<number | null>(null);
@@ -82,19 +98,26 @@ export default function Home() {
           transition={{ duration: 0.5 }}
         >
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-lg shadow-primary/20">
-              <span className="text-primary-foreground font-bold text-lg">Z</span>
-            </div>
             <h1 className="text-xl font-bold tracking-tight">Focus</h1>
           </div>
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            onClick={() => setShowHistory(!showHistory)}
-            className="rounded-full hover:bg-secondary"
-          >
-            <HistoryIcon className="w-5 h-5" />
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              onClick={toggleTheme}
+              className="rounded-full hover:bg-secondary"
+            >
+              {isDarkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+            </Button>
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              onClick={() => setShowHistory(!showHistory)}
+              className="rounded-full hover:bg-secondary"
+            >
+              <HistoryIcon className="w-5 h-5" />
+            </Button>
+          </div>
         </motion.header>
 
         {/* Main Timer Display */}
