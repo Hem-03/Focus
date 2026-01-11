@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { formatDuration } from "@/hooks/use-sessions";
 import { HistoryList } from "@/components/HistoryList";
 import { SaveSessionDialog } from "@/components/SaveSessionDialog";

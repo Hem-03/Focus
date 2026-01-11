@@ -1,3 +1,4 @@
+import React from "react";
 import { useSessions, useDeleteSession, formatDurationSimple } from "@/hooks/use-sessions";
 import { formatDistanceToNow, format } from "date-fns";
 import { motion, AnimatePresence } from "framer-motion";
