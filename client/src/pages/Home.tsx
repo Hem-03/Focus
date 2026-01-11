@@ -82,7 +82,7 @@ export default function Home() {
   return (
     <div className={cn(
       "min-h-screen transition-colors duration-700 ease-in-out relative overflow-hidden",
-      isFullScreen ? "bg-black text-white" : "bg-background text-foreground"
+      "bg-background text-foreground"
     )}>
       {/* Background Decoration */}
       {!isFullScreen && (
