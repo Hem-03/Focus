@@ -85,7 +85,7 @@ export default function Home() {
             <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-lg shadow-primary/20">
               <span className="text-primary-foreground font-bold text-lg">Z</span>
             </div>
-            <h1 className="text-xl font-bold tracking-tight">ZenTimer</h1>
+            <h1 className="text-xl font-bold tracking-tight">Focus</h1>
           </div>
           <Button 
             variant="ghost" 

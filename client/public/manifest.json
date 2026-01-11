@@ -1,6 +1,6 @@
 {
-  "name": "Minimalist Stopwatch",
-  "short_name": "Stopwatch",
+  "name": "Focus",
+  "short_name": "Focus",
   "description": "A minimalist stopwatch with session labeling and offline support",
   "start_url": "/",
   "display": "standalone",
