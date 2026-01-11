@@ -6,6 +6,8 @@ export const sessions = pgTable("sessions", {
   id: serial("id").primaryKey(),
   label: text("label").notNull(),
   durationMs: integer("duration_ms").notNull(),
+  startTime: timestamp("start_time").notNull(),
+  endTime: timestamp("end_time").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 

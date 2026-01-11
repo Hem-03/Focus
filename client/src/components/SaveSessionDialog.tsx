@@ -10,10 +10,12 @@ interface SaveSessionDialogProps {
   isOpen: boolean;
   onClose: () => void;
   durationMs: number;
+  startTime: Date;
+  endTime: Date;
   onReset: () => void;
 }
 
-export function SaveSessionDialog({ isOpen, onClose, durationMs, onReset }: SaveSessionDialogProps) {
+export function SaveSessionDialog({ isOpen, onClose, durationMs, startTime, endTime, onReset }: SaveSessionDialogProps) {
   const [label, setLabel] = useState("");
   const createSession = useCreateSession();
   const { toast } = useToast();
@@ -31,6 +33,8 @@ export function SaveSessionDialog({ isOpen, onClose, durationMs, onReset }: Save
     createSession.mutate({
       label: label.trim(),
       durationMs,
+      startTime,
+      endTime,
     }, {
       onSuccess: () => {
         toast({

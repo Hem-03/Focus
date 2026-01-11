@@ -48,6 +48,9 @@ export default function Home() {
     setShowSaveDialog(true);
   };
 
+  const currentSessionStart = startTimeRef.current;
+  const currentSessionEnd = Date.now();
+
   const handleReset = () => {
     setIsRunning(false);
     setElapsedTime(0);
@@ -221,6 +224,8 @@ export default function Home() {
           isOpen={showSaveDialog} 
           onClose={() => setShowSaveDialog(false)}
           durationMs={elapsedTime}
+          startTime={new Date(startTimeRef.current || Date.now())}
+          endTime={new Date(Date.now())}
           onReset={handleReset}
         />
       </div>

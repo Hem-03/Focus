@@ -1,7 +1,7 @@
 import { useSessions, useDeleteSession, formatDurationSimple } from "@/hooks/use-sessions";
-import { formatDistanceToNow } from "date-fns";
+import { formatDistanceToNow, format } from "date-fns";
 import { motion, AnimatePresence } from "framer-motion";
-import { Trash2, Clock } from "lucide-react";
+import { Trash2, Clock, Calendar } from "lucide-react";
 import { Button } from "./ui/button";
 
 export function HistoryList() {
@@ -37,8 +37,7 @@ export function HistoryList() {
     );
   }
 
-  // Sort by newest first (created_at is not in the type inferred from Zod response directly if omitted in schema, 
-  // but GET returns full object. Let's assume it's sorted by ID desc from backend or sort here)
+  // Sort by newest first
   const sortedSessions = [...sessions].sort((a, b) => (b.id - a.id));
 
   return (
@@ -57,10 +56,15 @@ export function HistoryList() {
             <div className="flex justify-between items-center relative z-10">
               <div className="flex flex-col">
                 <span className="font-bold text-lg text-foreground">{session.label}</span>
-                <span className="text-xs text-muted-foreground font-medium">
-                  {/* createdAt comes as string from JSON, need new Date() */}
-                  {formatDistanceToNow(new Date(session.createdAt || Date.now()), { addSuffix: true })}
-                </span>
+                <div className="flex flex-col gap-0.5">
+                  <span className="text-xs text-muted-foreground font-medium flex items-center gap-1">
+                    <Calendar className="w-3 h-3" />
+                    {format(new Date(session.startTime), "h:mm a")} - {format(new Date(session.endTime), "h:mm a")}
+                  </span>
+                  <span className="text-[10px] text-muted-foreground/60 uppercase tracking-tighter">
+                    {formatDistanceToNow(new Date(session.createdAt || Date.now()), { addSuffix: true })}
+                  </span>
+                </div>
               </div>
               <div className="flex items-center gap-4">
                 <span className="font-mono text-lg font-medium text-primary">
@@ -79,7 +83,6 @@ export function HistoryList() {
               </div>
             </div>
             
-            {/* Subtle progress/accent bar at bottom */}
             <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary/0 via-primary/20 to-primary/0" />
           </motion.div>
         ))}
