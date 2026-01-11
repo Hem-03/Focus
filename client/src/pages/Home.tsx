@@ -39,7 +39,12 @@ export default function Home() {
     };
   }, [isRunning]);
 
-  const handleStart = () => setIsRunning(true);
+  const [startTime, setStartTime] = useState<Date | null>(null);
+
+  const handleStart = () => {
+    setStartTime(new Date());
+    setIsRunning(true);
+  };
 
   const handlePause = () => setIsRunning(false);
 
@@ -48,12 +53,10 @@ export default function Home() {
     setShowSaveDialog(true);
   };
 
-  const currentSessionStart = startTimeRef.current;
-  const currentSessionEnd = Date.now();
-
   const handleReset = () => {
     setIsRunning(false);
     setElapsedTime(0);
+    setStartTime(null);
     accumulatedTimeRef.current = 0;
   };
 
@@ -224,8 +227,8 @@ export default function Home() {
           isOpen={showSaveDialog} 
           onClose={() => setShowSaveDialog(false)}
           durationMs={elapsedTime}
-          startTime={new Date(startTimeRef.current || Date.now())}
-          endTime={new Date(Date.now())}
+          startTime={startTime || new Date()}
+          endTime={new Date()}
           onReset={handleReset}
         />
       </div>

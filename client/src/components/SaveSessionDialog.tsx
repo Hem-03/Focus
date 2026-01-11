@@ -5,6 +5,7 @@ import { Input } from "./ui/input";
 import { useCreateSession, formatDuration } from "@/hooks/use-sessions";
 import { Check, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { format } from "date-fns";
 
 interface SaveSessionDialogProps {
   isOpen: boolean;
@@ -82,9 +83,14 @@ export function SaveSessionDialog({ isOpen, onClose, durationMs, startTime, endT
           >
             <div className="flex flex-col space-y-2 text-center sm:text-left">
               <h2 className="text-2xl font-bold tracking-tight">Save Session</h2>
-              <p className="text-muted-foreground">
-                Great job! What were you focusing on for <span className="font-mono text-primary font-bold">{formatDuration(durationMs)}</span>?
-              </p>
+              <div className="space-y-1">
+                <p className="text-muted-foreground">
+                  Focus duration: <span className="font-mono text-primary font-bold">{formatDuration(durationMs)}</span>
+                </p>
+                <p className="text-xs text-muted-foreground/80">
+                  Time: {format(startTime, "h:mm a")} - {format(endTime, "h:mm a")}
+                </p>
+              </div>
             </div>
 
             <form onSubmit={handleSubmit} className="grid gap-6 py-4">
