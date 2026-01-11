@@ -13,6 +13,8 @@ export function useSessions() {
       const res = await fetch(api.sessions.list.path, { credentials: "include" });
       if (!res.ok) throw new Error('Failed to fetch sessions');
       const data = await res.json();
+      // Ensure each item has a date object for the schema parse if needed, 
+      // though Zod parse on the array should handle ISO strings if the schema allows.
       return api.sessions.list.responses[200].parse(data);
     },
   });

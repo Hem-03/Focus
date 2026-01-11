@@ -6,7 +6,7 @@ export const sessions = pgTable("sessions", {
   id: serial("id").primaryKey(),
   label: text("label").notNull(),
   durationMs: integer("duration_ms").notNull(),
-  createdAt: timestamp("created_at").defaultNow(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
 export const insertSessionSchema = createInsertSchema(sessions).omit({ 
